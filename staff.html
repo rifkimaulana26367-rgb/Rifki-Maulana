@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel Staf Es Teh Pojok</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="staffpage">
+<div class="wrap wide">
+  <header class="top">
+    <a class="brand" href="/">&larr; Es Teh Pojok</a>
+    <div class="who" id="who-wrap" hidden>
+      <span id="who"></span>
+      <button type="button" class="rm" id="logout">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card login" id="login-view" hidden>
+      <h1 class="h-login">Masuk staf</h1>
+      <p class="note">Untuk pelayan dan admin kedai.</p>
+      <form id="login-form" class="stack">
+        <label class="f" for="u">Username<input type="text" id="u" autocomplete="username" autocapitalize="none" required></label>
+        <label class="f" for="p">Password<input type="password" id="p" autocomplete="current-password" required></label>
+        <p class="err" id="login-msg" role="alert"></p>
+        <button class="btn" type="submit">Masuk</button>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <nav class="tabs" id="tabs" aria-label="Menu panel"></nav>
+      <div id="panel"></div>
+    </section>
+  </main>
+</div>
+<script src="common.js"></script>
+<script src="staff.js"></script>
+</body>
+</html>

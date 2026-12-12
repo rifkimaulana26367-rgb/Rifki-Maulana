@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struk Es Teh Pojok</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">&larr; Es Teh Pojok</a>
+  </header>
+  <main class="block">
+    <h1 class="h-login">Cek struk</h1>
+    <p class="note mb">Masukkan kode pesanan. Jika dibayar lewat SOL, struknya tercatat di blockchain dan bisa kamu verifikasi sendiri.</p>
+    <form id="f" class="srow">
+      <input type="text" id="code" placeholder="Contoh: 001-ABC" maxlength="12" autocapitalize="characters" aria-label="Kode pesanan" required>
+      <button class="btn" type="submit">Cari</button>
+    </form>
+    <p class="err" id="msg" role="alert"></p>
+    <div id="receipt"></div>
+  </main>
+</div>
+<script src="common.js"></script>
+<script src="struk.js"></script>
+</body>
+</html>

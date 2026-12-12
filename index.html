@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Es Teh Pojok</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#atas" id="shop-name">Es Teh Pojok</a>
+    <nav aria-label="Menu utama">
+      <a href="#menu">Menu</a>
+      <a href="#pesan">Pesan</a>
+      <a href="#asisten" id="nav-ai" hidden>Asisten AI</a>
+      <a href="#cara">Cara pesan</a>
+      <a href="#info">Lokasi &amp; jam buka</a>
+      <a href="struk.html">Cek struk</a>
+      <a href="staff.html" class="staff-link">Masuk staf</a>
+    </nav>
+    <div class="wallet" id="wallet-box" hidden>
+      <button type="button" class="btn small" id="wbtn" aria-pressed="false">Hubungkan Phantom</button>
+      <button type="button" class="rm" id="wdis" hidden>Putuskan</button>
+    </div>
+    <p class="err wmsg" id="wmsg" role="alert"></p>
+  </header>
+
+  <main id="atas">
+    <section class="hero">
+      <div>
+        <span class="kicker">Seduh segar setiap pagi</span>
+        <h1>Es teh yang <em>dingin</em>, manis pas, harga bersahabat.</h1>
+        <p class="lead">Teh diseduh dari daun pilihan, didinginkan tanpa diencerkan, lalu disajikan dengan es batu bening. Pesan dari sini, pantau statusnya, ambil saat siap.</p>
+        <div class="cta">
+          <a class="btn" href="#pesan">Pesan sekarang</a>
+          <a class="btn alt" href="#menu">Lihat menu</a>
+        </div>
+        <div class="facts">
+          <span><b id="f-menu">-</b> pilihan rasa</span>
+          <span><b id="f-top">-</b> topping</span>
+          <span>Ukuran <b>M</b> 360 ml &middot; <b>L</b> 500 ml</span>
+        </div>
+      </div>
+      <div class="glass-wrap">
+        <svg viewBox="0 0 320 380" role="img" aria-label="Segelas es teh dengan es batu dan sedotan">
+          <ellipse cx="160" cy="356" rx="96" ry="12" fill="var(--ink)" opacity="0.12"/>
+          <path d="M82 96h156l-18 252a16 16 0 0 1-16 14H116a16 16 0 0 1-16-14z" fill="#ffffff" fill-opacity="0.35" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M91 132h138l-14 206a12 12 0 0 1-12 11H117a12 12 0 0 1-12-11z" fill="#c2570c"/>
+          <path d="M91 132h138l-2.4 34H93.4z" fill="#e0782a"/>
+          <rect x="118" y="146" width="44" height="44" rx="9" fill="#ffffff" fill-opacity="0.55" transform="rotate(-12 140 168)"/>
+          <rect x="164" y="180" width="42" height="42" rx="9" fill="#ffffff" fill-opacity="0.45" transform="rotate(14 185 201)"/>
+          <rect x="124" y="226" width="40" height="40" rx="9" fill="#ffffff" fill-opacity="0.4" transform="rotate(8 144 246)"/>
+          <rect x="170" y="268" width="34" height="34" rx="8" fill="#ffffff" fill-opacity="0.35" transform="rotate(-10 187 285)"/>
+          <path d="M186 20l30 8-22 96" fill="none" stroke="#2f7a4d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M82 96h156" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+          <g class="drop" transform="translate(236 60)">
+            <circle r="30" fill="#f4d03f" stroke="var(--ink)" stroke-width="4"/>
+            <circle r="21" fill="#fbe98a"/>
+            <path d="M0 -21V21M-21 0H21M-15 -15L15 15M15 -15L-15 15" stroke="#f4d03f" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block" id="menu">
+      <div class="sec-head">
+        <h2>Menu es teh</h2>
+        <p>Pilih ukuran, lalu tekan Tambah. Gula, es, dan topping diatur di keranjang. Menu yang habis tidak bisa dipesan.</p>
+      </div>
+      <p class="note" id="menu-load">Memuat menu...</p>
+      <div class="menu" id="menu-grid"></div>
+    </section>
+
+    <section class="block" id="pesan">
+      <div class="sec-head">
+        <h2>Pesananmu</h2>
+        <p>Atur pesanan lalu kirim. Kamu mendapat kode untuk memantau status, dari diterima sampai siap diambil.</p>
+      </div>
+      <div class="order">
+        <div>
+          <h3 class="mb">Topping &amp; pilihan</h3>
+          <p class="note mb" id="top-note"></p>
+          <div class="info narrow">
+            <div class="card"><h3>Tingkat gula</h3><p class="note">Normal, kurang manis, atau tanpa gula.</p></div>
+            <div class="card"><h3>Jumlah es</h3><p class="note">Normal, sedikit, atau tanpa es.</p></div>
+          </div>
+        </div>
+        <div class="cart" aria-live="polite">
+          <ul class="cart-lines" id="lines"></ul>
+          <div class="total"><span>Total</span><span class="num" id="total">Rp0</span></div>
+          <label class="f" for="cust">Nama pemesan
+            <input type="text" id="cust" placeholder="Nama kamu" maxlength="40">
+          </label>
+          <label class="f" for="pick">Cara pengambilan
+            <select id="pick">
+              <option>Makan di sini</option>
+              <option selected>Ambil di tempat</option>
+              <option>Antar</option>
+            </select>
+          </label>
+          <label class="f" for="note">Catatan (nomor meja atau alamat antar)
+            <input type="text" id="note" placeholder="Contoh: meja 4" maxlength="120">
+          </label>
+          <p class="err" id="omsg" role="alert"></p>
+          <button class="btn" type="button" id="send">Kirim pesanan</button>
+          <button class="rm" type="button" id="copy">Salin teks untuk WhatsApp</button>
+          <p class="copied" id="copied" role="status"></p>
+        </div>
+      </div>
+      <div class="track" id="track" hidden>
+        <div id="track-main"></div>
+        <div id="track-pay"></div>
+      </div>
+    </section>
+
+    <section class="block" id="asisten" hidden>
+      <div class="sec-head">
+        <h2>Tanya asisten AI</h2>
+        <p>Bingung pilih rasa atau hitung budget? Tanya saja.</p>
+      </div>
+      <div class="chat">
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="sugg" id="sugg"></div>
+        <form id="chat-form" autocomplete="off">
+          <select id="prov" aria-label="Penyedia AI"></select>
+          <input type="text" id="chat-in" placeholder="Tulis pertanyaanmu" maxlength="300" aria-label="Pertanyaan untuk asisten">
+          <button class="btn" type="submit">Kirim</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="block" id="cara">
+      <div class="sec-head"><h2>Cara pesan</h2></div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Pilih minuman</h3><p>Tentukan rasa dan ukuran, lalu tekan Tambah.</p></div>
+        <div class="step"><span class="n">2</span><h3>Atur selera</h3><p>Ubah gula, es, dan topping untuk tiap gelas.</p></div>
+        <div class="step"><span class="n">3</span><h3>Kirim pesanan</h3><p>Isi nama, tekan Kirim pesanan, dan simpan kode pesananmu.</p></div>
+        <div class="step"><span class="n">4</span><h3>Pantau dan ambil</h3><p>Pelayan memproses pesananmu. Ambil saat statusnya Siap.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="info">
+      <div class="sec-head"><h2>Lokasi &amp; jam buka</h2></div>
+      <div class="info">
+        <div class="card">
+          <h3>Jam buka</h3>
+          <dl class="hours num">
+            <dt>Senin&ndash;Jumat</dt><dd>09.00&ndash;21.00</dd>
+            <dt>Sabtu</dt><dd>09.00&ndash;22.00</dd>
+            <dt>Minggu</dt><dd>10.00&ndash;20.00</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>WhatsApp</h3>
+          <div class="copyrow"><code id="wa">-</code><button class="btn small" type="button" id="copywa">Salin</button></div>
+          <p class="note">Untuk pertanyaan di luar pemesanan.</p>
+        </div>
+        <div class="card">
+          <h3>Alamat</h3>
+          <p>Jl. Contoh Raya No. 12, pojok perempatan dekat pasar.</p>
+          <p class="note">Alamat contoh. Ganti dengan alamat kedai Anda di file index.html.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="foot-name">Es Teh Pojok</span>. Alamat dan jam buka di halaman ini adalah contoh.</p>
+    <p><a href="struk.html">Cek struk pembayaran</a> &middot; <a href="staff.html">Masuk sebagai pelayan atau admin</a></p>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script src="solana-tx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

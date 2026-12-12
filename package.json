@@ -1,0 +1,9 @@
+{
+  "name": "es-teh-pojok",
+  "version": "3.1.0",
+  "description": "Situs UMKM es teh: pemesanan, pelacak status, panel pelayan dan admin, asisten AI, pembayaran SOL (Phantom) dan struk on-chain.",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test test/smoke.test.js test/chain.test.js test/solana-tx.test.js" },
+  "engines": { "node": ">=18" }
+}
